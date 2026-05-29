@@ -1,5 +1,29 @@
 **UDP File Transfer Engine**
 
+## 📌 Project Requirements
+
+- A **server process (data server)** listens on UDP port **7777** and waits for incoming UDP data segments.
+- A **client process** starts execution and connects to the server using a manually provided or stored IP address.
+- The client transfers data from **ten files** to the server:
+  - Random file selection from available files.
+  - Random transmission of **1–3 lines starting from line #1 or later**.
+  - Each line is transmitted using a **separate `sendto()` call**.
+- The client must include enough information for reconstruction:
+  - File name
+  - Line number
+  - Total lines per file (as required for reconstruction)
+- UDP may cause:
+  - Packet loss
+  - Out-of-order delivery
+  - Duplicate packets  
+  → The system must handle these cases appropriately.
+- After receiving all data:
+  - The server reconstructs the original files.
+  - Concatenates all files into a single file.
+  - Sends the final processed file back to the client in correct order.
+ 
+## 📌 Solution Implemented 
+
 A simple UDP-based client/server that transfers lines from multiple small files on the client to the server, the server concatenates and sorts them, and then sends the sorted result back to the client.
 
 **Prerequisites**:
